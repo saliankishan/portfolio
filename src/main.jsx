@@ -110,6 +110,21 @@ const projects = [
     link: "https://github.com/saliankishan/student-performance-analysis",
     linkLabel: "View repository & report",
     visual: "students"
+  },
+  {
+    id: "crimson-eye",
+    number: "08",
+    category: "Web development · Creative coding",
+    title: "Crimson Eye",
+    subtitle: "An ASCII eye that follows your cursor.",
+    description: "A real-time ASCII animation with five eye stages. Visitors can trigger a blink, change the character density and toggle sound as the eye tracks their pointer.",
+    stack: ["React", "TypeScript", "WebGL", "HTML5 Canvas"],
+    status: "Built",
+    type: "web",
+    link: "https://github.com/saliankishan/ascii_eye_animation",
+    live: "https://saliankishan.github.io/ascii_eye_animation/",
+    linkLabel: "View repository",
+    visual: "crimson-eye"
   }
 ];
 
@@ -219,7 +234,7 @@ const VIEWER_PROFILES = [
     toolkitIntro: "The frontend and backend technologies I’m applying in my web projects, from browser fundamentals to React interfaces and Flask applications.",
     skillOrder: ["HTML & CSS", "JavaScript", "React", "TypeScript", "Flask", "SQL", "Python"],
     storySectionTitle: "THE WEB DEVELOPMENT PATH",
-    projectOrder: ["wumpus", "foodfest", "weather", "helpdesk", "aircanvas", "retirement", "students"],
+    projectOrder: ["crimson-eye", "wumpus", "foodfest", "weather", "helpdesk", "aircanvas", "retirement", "students"],
     focus: [
       { label: "FRONTEND", value: "React · JavaScript", detail: "Interactive browser experiences" },
       { label: "WEB FOUNDATIONS", value: "HTML · CSS", detail: "Page structure · responsive layouts" },
@@ -325,6 +340,7 @@ function ProjectVisual({ kind }) {
       {kind === "chatbot" && <><div className="chat-bubble bubble-left">How can I help?</div><div className="chat-bubble bubble-right">Course details</div><div className="chat-bubble bubble-left small-bubble">Here’s what I found.</div><div className="chat-orb">✳</div></>}
       {kind === "canvas" && <><div className="canvas-frame"><svg viewBox="0 0 300 180"><path d="M22 140 C65 18 90 170 142 82 S220 18 274 104" /><path d="M35 46 C70 106 101 16 151 110 S228 148 266 36" /></svg></div><span className="canvas-dot dot-one" /><span className="canvas-dot dot-two" /><span className="canvas-tag">GESTURE DETECTED</span></>}
       {kind === "wumpus" && <><div className="wumpus-grid">{Array.from({length: 25}, (_, i) => <i key={i} className={ [6, 12, 18].includes(i) ? "lit" : "" } />)}</div><div className="wumpus-token">✦</div><span className="wumpus-title">EXPLORE THE UNKNOWN</span></>}
+      {kind === "crimson-eye" && <pre className="eye-glyph">{`       .:==========:.\n   .:+**#%%@@@@%%#**+:.\n <====###@@(  )@@###====>\n   \u0027:+**#%%@@@@%%#**+:\u0027\n       \u0027:==========:\u0027`}</pre>}
       {kind === "food" && <><div className="food-sun" /><div className="food-type">FOOD<br/>FEST</div><div className="food-plate" /><div className="food-caption">A CAMPUS CELEBRATION</div></>}
       <span className="visual-index">VISUAL STUDY / 0{projects.findIndex(p => p.visual === kind) + 1}</span>
     </div>
