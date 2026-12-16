@@ -125,6 +125,21 @@ const projects = [
     live: "https://saliankishan.github.io/ascii_eye_animation/",
     linkLabel: "View repository",
     visual: "crimson-eye"
+  },
+  {
+    id: "jargonify",
+    number: "09",
+    category: "Web development · AI",
+    title: "Jargonify",
+    subtitle: "Turn everyday sentences into technical jargon.",
+    description: "Rewrite a sentence in five styles, from corporate speak to sci-fi. Choose how over-the-top it sounds, then copy the result or generate another version.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Gemini API"],
+    status: "Built",
+    type: "web",
+    link: "https://github.com/saliankishan/jargonify",
+    live: "https://jargonify.vercel.app",
+    linkLabel: "View repository",
+    visual: "jargonify"
   }
 ];
 
@@ -234,7 +249,7 @@ const VIEWER_PROFILES = [
     toolkitIntro: "The frontend and backend technologies I’m applying in my web projects, from browser fundamentals to React interfaces and Flask applications.",
     skillOrder: ["HTML & CSS", "JavaScript", "React", "TypeScript", "Flask", "SQL", "Python"],
     storySectionTitle: "THE WEB DEVELOPMENT PATH",
-    projectOrder: ["crimson-eye", "wumpus", "foodfest", "weather", "helpdesk", "aircanvas", "retirement", "students"],
+    projectOrder: ["jargonify", "crimson-eye", "wumpus", "foodfest", "weather", "helpdesk", "aircanvas", "retirement", "students"],
     focus: [
       { label: "FRONTEND", value: "React · JavaScript", detail: "Interactive browser experiences" },
       { label: "WEB FOUNDATIONS", value: "HTML · CSS", detail: "Page structure · responsive layouts" },
@@ -337,6 +352,10 @@ function ProjectVisual({ kind }) {
     <div className={`project-visual visual-${kind}`} aria-hidden="true">
       {kind === "retirement" && <><div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" /><div className="visual-core"><span>FUND</span><strong>↗</strong></div><div className="visual-data data-a">+8.4%</div><div className="visual-data data-b">2048</div><div className="visual-line" /></>}
       {kind === "weather" && <><div className="weather-sun" /><div className="weather-cloud cloud-one" /><div className="weather-cloud cloud-two" /><div className="weather-temp">27°</div><div className="weather-caption">LIVE CONDITIONS</div><div className="weather-bars"><i /><i /><i /><i /><i /><i /><i /></div></>}
+      {kind === "jargonify" && <>
+        <div className="chat-bubble bubble-left">I need coffee.</div>
+        <div className="chat-bubble bubble-right">Initiate caffeine intake.</div>
+      </>}
       {kind === "chatbot" && <><div className="chat-bubble bubble-left">How can I help?</div><div className="chat-bubble bubble-right">Course details</div><div className="chat-bubble bubble-left small-bubble">Here’s what I found.</div><div className="chat-orb">✳</div></>}
       {kind === "canvas" && <><div className="canvas-frame"><svg viewBox="0 0 300 180"><path d="M22 140 C65 18 90 170 142 82 S220 18 274 104" /><path d="M35 46 C70 106 101 16 151 110 S228 148 266 36" /></svg></div><span className="canvas-dot dot-one" /><span className="canvas-dot dot-two" /><span className="canvas-tag">GESTURE DETECTED</span></>}
       {kind === "wumpus" && <><div className="wumpus-grid">{Array.from({length: 25}, (_, i) => <i key={i} className={ [6, 12, 18].includes(i) ? "lit" : "" } />)}</div><div className="wumpus-token">✦</div><span className="wumpus-title">EXPLORE THE UNKNOWN</span></>}
