@@ -686,11 +686,11 @@ function App() {
             <div className="contact-transition-stage">
               <div className="contact-showcase" aria-label="Let's cook up something together">
                 <span className="contact-showcase-word contact-showcase-before">LET’S</span>
-                <img src="/images/chess-showcase.webp" alt="Two people facing each other over a chessboard" loading="eager" fetchPriority="high" />
+                <img src={`${import.meta.env.BASE_URL}images/chess-showcase.webp`} alt="Two people facing each other over a chessboard" loading="eager" fetchPriority="high" />
                 <span className="contact-showcase-word contact-showcase-after">COOK</span>
               </div>
             </div>
-            <div className="contact-panel reveal">
+            <div className="contact-panel reveal" style={{ "--contact-image": `url("${import.meta.env.BASE_URL}images/chess-showcase.webp")` }}>
               <div className="contact-panel-content">
                 <p className="contact-panel-kicker">LET’S BUILD SOMETHING REAL</p>
                 <h2>GET IN TOUCH</h2>

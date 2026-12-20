@@ -1318,7 +1318,7 @@ body:has(.profile-gate) { overflow: hidden; }
   position:absolute;
   z-index:-2;
   inset:-30px;
-  background-image:url("/images/chess-showcase.webp");
+  background-image:var(--contact-image);
   background-position:center;
   background-size:cover;
   filter:grayscale(1) blur(18px);
