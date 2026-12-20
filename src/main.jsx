@@ -660,8 +660,30 @@ function App() {
           </section>
 
           <section id="contact" className="contact-section section-wrap">
-            <div className="contact-top reveal"><SectionLabel index="06">TO BE CONTINUED</SectionLabel><span>THE NEXT CHAPTER STARTS WITH A CONVERSATION.</span></div>
-            <div className="contact-content reveal"><h2>Have a good<br/><em>question?</em></h2><a className="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}<ArrowUpRight size={21}/></a><p>{isWebDeveloper ? "I’m interested in web development opportunities and conversations about building useful websites and applications." : "I’m always interested in thoughtful conversations about data, technology and opportunities to learn by doing."}</p></div>
+            <div className="contact-showcase reveal" aria-label="Let's cook up something together">
+              <span className="contact-showcase-word contact-showcase-before">LET’S</span>
+              <img src={`${import.meta.env.BASE_URL}images/chess-showcase.webp`} alt="Two people facing each other over a chessboard" loading="lazy" />
+              <span className="contact-showcase-word contact-showcase-after">COOK</span>
+            </div>
+            <div className="contact-panel reveal">
+              <div className="contact-panel-content">
+                <p className="contact-panel-kicker">LET’S BUILD SOMETHING REAL</p>
+                <h2>GET IN TOUCH</h2>
+                <form className="contact-form" action={`mailto:${EMAIL}`} method="post" encType="text/plain">
+                  <label htmlFor="contact-name">NAME</label>
+                  <input id="contact-name" name="Name" type="text" placeholder="Your name" autoComplete="name" required />
+                  <label htmlFor="contact-email">EMAIL</label>
+                  <input id="contact-email" name="Email" type="email" placeholder="you@example.com" autoComplete="email" required />
+                  <label htmlFor="contact-message">MESSAGE</label>
+                  <textarea id="contact-message" name="Message" placeholder="Tell me about your project or idea..." rows="3" required />
+                  <button className="contact-submit" type="submit">SEND MESSAGE <ArrowUpRight size={16}/></button>
+                </form>
+                <div className="contact-socials">
+                  <a href={GITHUB} target="_blank" rel="noreferrer">Github</a>
+                  <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
+                </div>
+              </div>
+            </div>
             <div className="contact-bottom">
               <BrandMark />
               <div className="social-links"><a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><GithubIcon size={18}/></a><a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18}/></a><a href={`mailto:${EMAIL}`} aria-label="Email"><Mail size={18}/></a></div>
