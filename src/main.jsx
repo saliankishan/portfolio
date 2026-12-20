@@ -686,7 +686,7 @@ function App() {
             <div className="contact-transition-stage">
               <div className="contact-showcase" aria-label="Let's cook up something together">
                 <span className="contact-showcase-word contact-showcase-before">LET’S</span>
-                <img src={`${import.meta.env.BASE_URL}images/chess-showcase.webp`} alt="Two people facing each other over a chessboard" loading="lazy" />
+                <img src="/images/chess-showcase.webp" alt="Two people facing each other over a chessboard" loading="eager" fetchPriority="high" />
                 <span className="contact-showcase-word contact-showcase-after">COOK</span>
               </div>
             </div>
