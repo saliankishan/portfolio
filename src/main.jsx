@@ -454,6 +454,29 @@ function App() {
   };
 
   useEffect(() => {
+    const stage = document.querySelector(".contact-transition-stage");
+    if (!stage) return;
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = stage.getBoundingClientRect();
+        const travel = Math.max(stage.offsetHeight - window.innerHeight * 0.7, 1);
+        const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / travel));
+        stage.style.setProperty("--contact-progress", progress.toFixed(3));
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  useEffect(() => {
     const nodes = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -660,10 +683,12 @@ function App() {
           </section>
 
           <section id="contact" className="contact-section section-wrap">
-            <div className="contact-showcase reveal" aria-label="Let's cook up something together">
-              <span className="contact-showcase-word contact-showcase-before">LET’S</span>
-              <img src={`${import.meta.env.BASE_URL}images/chess-showcase.webp`} alt="Two people facing each other over a chessboard" loading="lazy" />
-              <span className="contact-showcase-word contact-showcase-after">COOK</span>
+            <div className="contact-transition-stage">
+              <div className="contact-showcase" aria-label="Let's cook up something together">
+                <span className="contact-showcase-word contact-showcase-before">LET’S</span>
+                <img src={`${import.meta.env.BASE_URL}images/chess-showcase.webp`} alt="Two people facing each other over a chessboard" loading="lazy" />
+                <span className="contact-showcase-word contact-showcase-after">COOK</span>
+              </div>
             </div>
             <div className="contact-panel reveal">
               <div className="contact-panel-content">
