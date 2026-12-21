@@ -459,29 +459,33 @@ function App() {
     if (!showcase) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
-    const reset = () => {
-      showcase.style.removeProperty("position");
-      showcase.style.removeProperty("height");
-      showcase.style.removeProperty("transform");
-      stage.style.removeProperty("--contact-progress");
-    };
-    const render = () => {
+    let current;
+    let lastTime = 0;
+    const render = (time) => {
       frame = 0;
-      if (reducedMotion.matches) return reset();
+      if (reducedMotion.matches) {
+        stage.style.removeProperty("--contact-progress");
+        current = undefined;
+        return;
+      }
       const rect = stage.getBoundingClientRect();
-      const viewport = window.innerHeight;
-      const travel = Math.max(rect.height - viewport, 1);
-      const offset = Math.min(travel, Math.max(0, -rect.top));
-
-      // The shell clips overflow, so sticky positioning cannot follow the viewport.
-      // Keep the scene centered until the form reaches the top of the screen.
-      showcase.style.position = "relative";
-      showcase.style.height = viewport + "px";
-      showcase.style.transform = "translateY(" + offset + "px)";
-      const progress = rect.top > 0
+      const viewport = showcase.clientHeight;
+      // Complete the zoom as the form starts entering the viewport.
+      const travel = Math.max(rect.height - 2 * viewport, 1);
+      const target = rect.top > 0
         ? .4 * Math.max(0, 1 - rect.top / viewport)
-        : .4 + .48 * offset / travel;
-      stage.style.setProperty("--contact-progress", progress.toFixed(5));
+        : .4 + .48 * Math.min(1, -rect.top / travel);
+      const dt = Math.min(time - lastTime, 34);
+      lastTime = time;
+      // Ease only the artwork. Native sticky positioning follows the scroll.
+      if (current === undefined || rect.bottom < 0 || rect.top > viewport) {
+        current = target;
+      } else {
+        current += (target - current) * (1 - Math.exp(-dt / 85));
+      }
+      if (Math.abs(target - current) < .0001) current = target;
+      stage.style.setProperty("--contact-progress", current.toFixed(5));
+      if (current !== target) frame = requestAnimationFrame(render);
     };
     const update = () => {
       if (!frame) frame = requestAnimationFrame(render);
@@ -495,7 +499,7 @@ function App() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       reducedMotion.removeEventListener("change", update);
-      reset();
+      stage.style.removeProperty("--contact-progress");
     };
   }, []);
 
