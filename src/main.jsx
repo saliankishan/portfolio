@@ -455,24 +455,47 @@ function App() {
 
   useEffect(() => {
     const stage = document.querySelector(".contact-transition-stage");
-    if (!stage) return;
+    const showcase = stage?.querySelector(".contact-showcase");
+    if (!showcase) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    const reset = () => {
+      showcase.style.removeProperty("position");
+      showcase.style.removeProperty("height");
+      showcase.style.removeProperty("transform");
+      stage.style.removeProperty("--contact-progress");
+    };
+    const render = () => {
+      frame = 0;
+      if (reducedMotion.matches) return reset();
+      const rect = stage.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      const travel = Math.max(rect.height - viewport, 1);
+      const offset = Math.min(travel, Math.max(0, -rect.top));
+
+      // The shell clips overflow, so sticky positioning cannot follow the viewport.
+      // Keep the scene centered until the form reaches the top of the screen.
+      showcase.style.position = "relative";
+      showcase.style.height = viewport + "px";
+      showcase.style.transform = "translateY(" + offset + "px)";
+      const progress = rect.top > 0
+        ? .4 * Math.max(0, 1 - rect.top / viewport)
+        : .4 + .48 * offset / travel;
+      stage.style.setProperty("--contact-progress", progress.toFixed(5));
+    };
     const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const rect = stage.getBoundingClientRect();
-        const travel = Math.max(stage.offsetHeight - window.innerHeight * 0.7, 1);
-        const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / travel));
-        stage.style.setProperty("--contact-progress", progress.toFixed(3));
-      });
+      if (!frame) frame = requestAnimationFrame(render);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+    reducedMotion.addEventListener("change", update);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      reducedMotion.removeEventListener("change", update);
+      reset();
     };
   }, []);
 
